@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>志摩和弘 | プロフィール</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap&text=AI38%E3%81%AB%E4%BA%BA%E9%96%93%E5%91%B3%E3%81%AE%E4%BB%98%E3%81%91%E3%82%92%E5%B9%B4%E7%9B%AE%E5%86%8D%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88">
+  <meta name="description" content="志摩和弘の紹介ページです。プロフィール、経歴、現在の取り組み、連絡先をご覧いただけます。">
+  <style>
+    :root {
+      --bg: #f7f6f3;
+      --surface: #ffffff;
+      --text: #222222;
+      --muted: #666666;
+      --accent: #2f5d8a;
+      --line: #e3e1dc;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+    a { color: var(--accent); }
+
+    /* ナビゲーション */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(247, 246, 243, 0.95);
+      border-bottom: 1px solid var(--line);
+    }
+    nav ul {
+      display: flex;
+      gap: 4px;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      list-style: none;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    nav a {
+      display: block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    nav a:hover, nav a:focus-visible { background: var(--line); }
+
+    /* ヒーロー */
+    header {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 20px 24px;
+      text-align: center;
+    }
+    .subcatch {
+      margin: 0 0 24px;
+      font-family: "Yuji Boku", "HG行書体", "HGGyoshotai", "HG正楷書体-PRO", "HGSeikaishotaiPRO", serif;
+      font-size: clamp(20px, 5.6vw, 32px);
+      -webkit-text-stroke: 0.02em currentColor;
+      paint-order: stroke fill;
+      color: var(--text);
+      letter-spacing: 0.1em;
+    }
+    .catch {
+      margin: 0 0 8px;
+      font-family: "Yuji Boku", "HG行書体", "HGGyoshotai", "HG正楷書体-PRO", "HGSeikaishotaiPRO", serif;
+      font-size: clamp(28px, 8.6vw, 60px);
+      font-weight: normal;
+      /* 筆の線を太く見せる */
+      -webkit-text-stroke: 0.035em currentColor;
+      paint-order: stroke fill;
+      line-height: 1.3;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      word-break: keep-all;
+    }
+    .avatar {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      display: block;
+      object-fit: cover;
+      object-position: center 40%;
+      border: 3px solid var(--surface);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    h1 {
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: 0.08em;
+    }
+    .kana {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.15em;
+    }
+    .tagline {
+      margin: 16px 0 0;
+      word-break: keep-all;
+      color: var(--muted);
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 16px 48px;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      margin-top: 20px;
+      scroll-margin-top: 64px;
+    }
+    h2 {
+      margin: 0 0 16px;
+      font-size: 20px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent);
+      line-height: 1.4;
+    }
+    p { margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    /* プロフィール表 */
+    dl.info {
+      display: grid;
+      grid-template-columns: 6em 1fr;
+      gap: 8px 12px;
+      margin: 16px 0 0;
+    }
+    dl.info dt { color: var(--muted); }
+    dl.info dd { margin: 0; }
+
+    /* 経歴タイムライン */
+    ol.timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    ol.timeline li {
+      position: relative;
+      padding: 0 0 20px 24px;
+      border-left: 2px solid var(--line);
+      margin-left: 6px;
+    }
+    ol.timeline li:last-child { padding-bottom: 0; }
+    ol.timeline li::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .year {
+      display: block;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: bold;
+    }
+    .role { font-weight: bold; }
+    .desc { color: var(--muted); font-size: 15px; }
+
+    /* 現在の取り組み */
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+    .card p { color: var(--muted); font-size: 15px; }
+    h3.sub {
+      font-size: 16px;
+      margin: 24px 0 10px;
+    }
+    h3.sub.first { margin-top: 0; }
+    ul.biz {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    ul.biz li {
+      padding: 12px 16px 12px 36px;
+      position: relative;
+      border-top: 1px solid var(--line);
+    }
+    ul.biz li:first-child { border-top: none; }
+    ul.biz li::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      top: 1.35em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    ul.biz strong { font-weight: bold; }
+    ul.biz span {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    ul.achievements {
+      margin: 0;
+      padding-left: 1.2em;
+    }
+    ul.achievements li { margin-bottom: 6px; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .tags li {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px 12px;
+      font-size: 14px;
+    }
+
+    /* 連絡先 */
+    .contact-list {
+      list-style: none;
+      margin: 16px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .contact-list a, .contact-list .soon {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .contact-list a:hover, .contact-list a:focus-visible { border-color: var(--accent); }
+    .contact-list .label { color: var(--muted); font-size: 14px; }
+    .contact-list .value { color: var(--accent); word-break: break-all; text-align: right; }
+    .contact-list .soon { background: var(--bg); border-style: dashed; }
+    .contact-list .soon .value { color: var(--muted); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 24px 16px 40px;
+    }
+
+    @media (min-width: 640px) {
+      header { padding-top: 64px; }
+      h1 { font-size: 36px; }
+      section { padding: 32px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="ページ内リンク">
+    <ul>
+      <li><a href="#profile">プロフィール</a></li>
+      <li><a href="#career">経歴</a></li>
+      <li><a href="#skills">現在の取り組み</a></li>
+      <li><a href="#contact">連絡先</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <p class="catch">AIに人間味の<wbr>味付けを</p>
+    <p class="subcatch">38年目の再スタート</p>
+    <img class="avatar" src="photo.jpg" alt="志摩和弘の顔写真" width="112" height="112">
+    <h1>志摩 和弘</h1>
+    <p class="kana">SHIMA KAZUHIRO</p>
+    <p class="tagline">電機・広告・出版の3業界で約38年。<br>宣伝・広報・マーケティングで<wbr>「伝える」を支えてきました。</p>
+  </header>
+
+  <main>
+    <section id="profile">
+      <h2>プロフィール</h2>
+      <p>はじめまして、志摩和弘です。電機メーカー、広告代理店、出版社で約38年間働いてきました。特に出版社では、宣伝・広報・販促・営業・マーケティングと幅広い仕事に携わりました。</p>
+      <p>いつも大切にしてきたのは「相手の立場に立って考えること」です。社内外の方と調整や提案を重ねながら、市場やお客さまのニーズをつかみ、課題を見つけてプロモーションを企画・実行し、結果を振り返って次に活かしてきました。</p>
+      <p>穏やかな気持ちで、関わるすべての方を大事に想い、誠実に仕事に向き合うことを心がけています。</p>
+      <p>2026年9月からは Zillion consulting株式会社 で、これまでの経験にAIを掛け合わせ、ビジネスコンサルティングやAI関連サービスの企画・運営、AI時代の人材育成などに取り組んでいます。</p>
+      <dl class="info">
+        <dt>所属</dt><dd>Zillion consulting株式会社</dd>
+        <dt>拠点</dt><dd>神奈川県横浜市</dd>
+        <dt>専門</dt><dd>宣伝・販促、広報、マーケティング調査</dd>
+        <dt>経験業界</dt><dd>電機メーカー／広告代理店／出版社</dd>
+        <dt>資格</dt><dd>普通自動車運転免許</dd>
+      </dl>
+    </section>
+
+    <section id="career">
+      <h2>経歴</h2>
+      <ol class="timeline">
+        <li>
+          <span class="year">1986年4月</span>
+          <span class="role">株式会社日本電気文化センター 入社</span>
+          <p class="desc">パソコン教室、博覧会、ショウルームの運営・管理スタッフ。</p>
+        </li>
+        <li>
+          <span class="year">1992年6月</span>
+          <span class="role">株式会社国際通信社 入社</span>
+          <p class="desc">新聞・雑誌・テレビ・ラジオの広告営業を担当。</p>
+        </li>
+        <li>
+          <span class="year">1997年9月</span>
+          <span class="role">株式会社アスキー 入社</span>
+          <p class="desc">出版業界でのキャリアをスタート。</p>
+        </li>
+        <li>
+          <span class="year">2006年4月</span>
+          <span class="role">株式会社エンターブレイン 入社</span>
+          <p class="desc">営業局 出版宣伝部、ビジネスプランニング部、グローバルマーケティング室で次長を務める。各編集部の宣伝・販促プロモーションの統括や、エンタメ業界のマーケティングレポート「eb-i」の運営・営業を担当。</p>
+        </li>
+        <li>
+          <span class="year">2017年〜2022年7月</span>
+          <span class="role">株式会社KADOKAWA（出向）</span>
+          <p class="desc">生産管理部 電子出版制作部にて、雑誌・書籍の電子書籍化や修正再配信、制作マニュアルの作成を担当。</p>
+        </li>
+        <li>
+          <span class="year">2022年8月</span>
+          <span class="role">株式会社KADOKAWA Game Linkage（帰任）</span>
+          <p class="desc">コーポレート本部 経営管理部にて、広報（メイン）と総務（サブ）を担当。書籍のニュースリリース制作・配信、社内テレビ会議の運営、マニュアル作成などに従事。</p>
+        </li>
+        <li>
+          <span class="year">2024年10月</span>
+          <span class="role">株式会社KADOKAWA Game Linkage 退社</span>
+        </li>
+        <li>
+          <span class="year">2026年9月〜現在</span>
+          <span class="role">Zillion consulting株式会社</span>
+          <p class="desc">ビジネスコンサルティングや業務マニュアル制作、AI関連サービスの企画・運営、AI時代の人材育成・組織運営、調査・出版などに取り組む。</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="skills">
+      <h2>現在の取り組み</h2>
+
+      <h3 class="sub first">Zillion consulting株式会社</h3>
+      <ul class="biz">
+        <li>ビジネスコンサルティング、業務マニュアル制作</li>
+        <li>ビジネス・AI関連サービスの企画・運営</li>
+        <li>Webコンテンツの制作企画</li>
+        <li>出版・エンタメコンテンツの制作企画</li>
+        <li><strong>AI時代の人材育成</strong><span>AIアノテーション</span></li>
+        <li><strong>ビジネスデータベース</strong><span>政策リサーチ</span></li>
+        <li><strong>AI時代の組織経営・運営</strong><span>Terakoya.AI</span></li>
+        <li><strong>AIを活用したシステム開発</strong><span>クリエイティブスタジオ</span></li>
+        <li><strong>調査・出版</strong><span>白書制作／コンサル／調査</span></li>
+      </ul>
+
+      <h3 class="sub">これまでの経験から</h3>
+      <div class="cards">
+        <div class="card">
+          <h3>宣伝・販促プロモーション</h3>
+          <p>新聞・雑誌・テレビ・ラジオ・イベント出店・インターネットを組み合わせた宣伝施策を企画・実施します。</p>
+        </div>
+        <div class="card">
+          <h3>広報・プレスリリース</h3>
+          <p>ニュースリリースの企画・制作・進行から、PR TIMESでの配信まで一貫して対応します。</p>
+        </div>
+        <div class="card">
+          <h3>マーケティング調査・レポート</h3>
+          <p>アンケート調査の設計からデータの分析、レポートの作成、営業まで担当してきました。</p>
+        </div>
+        <div class="card">
+          <h3>電子書籍の制作・進行</h3>
+          <p>紙の書籍の電子化や修正再配信、制作マニュアルの作成など、電子出版の実務に対応します。</p>
+        </div>
+      </div>
+
+      <h3 class="sub">主な実績</h3>
+      <ul class="achievements">
+        <li>書籍のニュースリリースを年間70〜80本企画・制作し、PR TIMESで配信</li>
+        <li>既存出版物の電子書籍化を年間約50件、修正再配信を約300件担当</li>
+        <li>週次・サンプル数1万超のエンタメ行動調査「eb-i」を運営し、クライアント向けアニメ相関レポートや定期レポートを販売</li>
+        <li>メンバー約10名の部署で管理職を経験</li>
+      </ul>
+
+      <h3 class="sub">スキル</h3>
+      <ul class="tags">
+        <li>ビジネスコンサルティング</li>
+        <li>AI活用</li>
+        <li>AIアノテーション</li>
+        <li>Webコンテンツ企画</li>
+        <li>宣伝・販促企画</li>
+        <li>広報・PR</li>
+        <li>PR TIMES</li>
+        <li>広告営業</li>
+        <li>マーケティング調査</li>
+        <li>レポート制作</li>
+        <li>電子書籍制作</li>
+        <li>マニュアル作成</li>
+        <li>総務</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>連絡先</h2>
+      <p>お仕事のご相談・ご依頼は、以下よりお気軽にご連絡ください。</p>
+      <ul class="contact-list">
+        <li>
+          <a class="js-mail" href="#contact" data-u="0000kcattag" data-d="moc.liamg">
+            <span class="label">メール</span>
+            <span class="value">gattack0000（アット）gmail.com</span>
+          </a>
+        </li>
+        <li>
+          <div class="soon">
+            <span class="label">Webサイト</span>
+            <span class="value">工事中</span>
+          </div>
+        </li>
+        <li>
+          <a href="https://x.com/pos2VXyV3Q17583" target="_blank" rel="noopener">
+            <span class="label">X</span>
+            <span class="value">@pos2VXyV3Q17583</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <small>&copy; 志摩 和弘</small>
+  </footer>
+
+  <script>
+    // 迷惑メール対策：アドレスを逆順・分割で持たせ、表示時に組み立てる
+    document.querySelectorAll('.js-mail').forEach(function (a) {
+      var rev = function (s) { return s.split('').reverse().join(''); };
+      var addr = rev(a.dataset.u) + '@' + rev(a.dataset.d);
+      a.href = 'mail' + 'to:' + addr;
+      a.querySelector('.value').textContent = addr;
+    });
+  </script>
+</body>
+</html>
