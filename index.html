@@ -89,6 +89,37 @@
       letter-spacing: 0.04em;
       word-break: keep-all;
     }
+    /* キャッチの書き順アニメーション：区切り（.seg）の中では改行させない */
+    .seg { white-space: nowrap; }
+    .ch { display: inline-block; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    /* 「動きを減らす」設定の人にはアニメーションなし（文字は最初から表示） */
+    @media (prefers-reduced-motion: no-preference) {
+      .ch {
+        /* 上から下へ墨がにじむように現れる */
+        padding: 0.06em;
+        margin: -0.06em;
+        -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 60%);
+        mask-image: linear-gradient(to bottom, #000 40%, transparent 60%);
+        -webkit-mask-size: 100% 250%;
+        mask-size: 100% 250%;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        animation: brush 0.55s cubic-bezier(0.3, 0, 0.4, 1) both;
+        animation-delay: calc(0.3s + var(--i) * 0.16s);
+      }
+      .subcatch .ch {
+        /* メインのキャッチを書き終えてから続けて書く */
+        animation-delay: calc(2.2s + var(--i) * 0.13s);
+      }
+    }
+    @keyframes brush {
+      from { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+      to   { -webkit-mask-position: 0 0;    mask-position: 0 0; }
+    }
     .avatar {
       width: 112px;
       height: 112px;
@@ -304,8 +335,8 @@
   </nav>
 
   <header>
-    <p class="catch">AIに人間味の<wbr>テイストを</p>
-    <p class="subcatch">人生38年目の<wbr>リスタート</p>
+    <p class="catch"><span class="sr-only">AIに人間味のテイストを</span><span aria-hidden="true"><span class="seg"><span class="ch" style="--i:0">A</span><span class="ch" style="--i:1">I</span><span class="ch" style="--i:2">に</span><span class="ch" style="--i:3">人</span><span class="ch" style="--i:4">間</span><span class="ch" style="--i:5">味</span><span class="ch" style="--i:6">の</span></span><wbr><span class="seg"><span class="ch" style="--i:7">テ</span><span class="ch" style="--i:8">イ</span><span class="ch" style="--i:9">ス</span><span class="ch" style="--i:10">ト</span><span class="ch" style="--i:11">を</span></span></span></p>
+    <p class="subcatch"><span class="sr-only">人生38年目のリスタート</span><span aria-hidden="true"><span class="seg"><span class="ch" style="--i:0">人</span><span class="ch" style="--i:1">生</span><span class="ch" style="--i:2">3</span><span class="ch" style="--i:3">8</span><span class="ch" style="--i:4">年</span><span class="ch" style="--i:5">目</span><span class="ch" style="--i:6">の</span></span><wbr><span class="seg"><span class="ch" style="--i:7">リ</span><span class="ch" style="--i:8">ス</span><span class="ch" style="--i:9">タ</span><span class="ch" style="--i:10">ー</span><span class="ch" style="--i:11">ト</span></span></span></p>
     <img class="avatar" src="photo.jpg" alt="志摩和弘の顔写真" width="112" height="112">
     <h1>志摩 和弘</h1>
     <p class="kana">SHIMA KAZUHIRO</p>
